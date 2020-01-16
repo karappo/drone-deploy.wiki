@@ -4,9 +4,9 @@
   ```
 2. Secretsの設定（Githubのリポジトリ > Settings > Secrets）
     1.  `SSH_KEY`を作成し、1で作った`~/Desktop/ssh_key`をコピペ（最後の空行を誤って削除しないように注意）
-    2.  `KNOWN_HOSTS`を作成し、下記をコピペ
+    2.  `KNOWN_HOSTS`を作成し、下記をコピペ（これをすることでSSH接続の際に接続先の信頼性を確認します）
         1. ローカルマシンでdeploy先のサーバーにssh
-        2. 自分の `~/.ssh/known_hosts` に追記されたdeploy先サーバーの部分をコピー　（例↓）
+        2. ローカルマシンの `~/.ssh/known_hosts` に追記されたdeploy先サーバーの部分をコピー　（例↓）
           ```
           [ssh-xxx.heteml.net]:XXXX,[XXX.XXX.XXX.XXX]:XXXX ssh-rsa AAAAB...........Q==
           
