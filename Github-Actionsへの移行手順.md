@@ -16,3 +16,4 @@
     1. `<project>/.drone.yml`の削除
     2. droneの管理画面上から メニュー > Repositories 押下。プロジェクト名 からトグルを外して、プロジェクトを無効化
       <img width="110" alt="スクリーンショット 2020-01-16 14 33 27" src="https://user-images.githubusercontent.com/270925/72496581-5c56bb00-386d-11ea-983b-315d6988e41f.png">
+5. Githubにpushして動作確認
