@@ -24,8 +24,7 @@ Githubのリポジトリ > Settings > Secrets
 
 `<project>/.github/workflows/deploy.yml`を作成し、内容は下記などを参考に記述。
 
-- [Sageのプロジェクトの例](https://github.com/karappo/naname.school/blob/master/.github/workflows/deploy.yml)
-- [その他の例](https://github.com/search?utf8=%E2%9C%93&q=user%3Akarappo+path%3A%2F.github%2Fworkflows+filename%3Adeploy.yml&type=Code&ref=advsearch&l=&l=)
+- [移行済みの事例](https://github.com/search?q=user%3Akarappo+path%3A%2F.github%2Fworkflows+filename%3Adeploy&type=Code) Toolによってdeploy方法変わってくるので注意。
 - [オフィシャル・ドキュメント](https://help.github.com/ja/actions/automating-your-workflow-with-github-actions/about-github-actions)
 
 ## 4. Droneの無効化
