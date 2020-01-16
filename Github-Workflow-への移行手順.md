@@ -1,23 +1,41 @@
-1. **SSH鍵の再作成**
-  ```sh
-  ssh-keygen -t rsa -b 4096 -f ~/Desktop/ssh_key -C '<project_name>@github-actions'
-  ```
-2. **Secretsの設定** （Githubのリポジトリ > Settings > Secrets） [事例](https://github.com/karappo/naname.school/settings/secrets)
-    1.  `SSH_KEY`を作成し、1で作った`~/Desktop/ssh_key`をコピペ（最後の空行を誤って削除しないように注意）
-    2.  `KNOWN_HOSTS`を作成し、下記をコピペ（SSH接続の際に接続先の信頼性を確認のため）
-        1. ローカルマシンでdeploy先のサーバーにssh
-        2. ローカルマシンの `~/.ssh/known_hosts` に追記されたdeploy先サーバーの部分をコピー　（例↓）
-          ```
-          [ssh-xxx.heteml.net]:XXXX,[XXX.XXX.XXX.XXX]:XXXX ssh-rsa AAAAB...........Q==
-          
-          ```
-          （最後の空行を忘れないように注意）
-3. **`<project>/.github/workflows/deploy.yml` の作成**
-    - [Sageのプロジェクトの例](https://github.com/karappo/naname.school/blob/master/.github/workflows/deploy.yml)
-    - [その他の例](https://github.com/search?utf8=%E2%9C%93&q=user%3Akarappo+path%3A%2F.github%2Fworkflows+filename%3Adeploy.yml&type=Code&ref=advsearch&l=&l=)
-    - [オフィシャル・ドキュメント](https://help.github.com/ja/actions/automating-your-workflow-with-github-actions/about-github-actions)
-4. **Droneの無効化**
-    1. `<project>/.drone.yml`の削除
-    2. droneの管理画面上から メニュー > Repositories 押下。プロジェクト名 からトグルを外して、プロジェクトを無効化
-      <img width="110" alt="スクリーンショット 2020-01-16 14 33 27" src="https://user-images.githubusercontent.com/270925/72496581-5c56bb00-386d-11ea-983b-315d6988e41f.png">
-5. **Githubにpushして動作確認** （リポジトリ > Actions タブ）
+## 1. SSH鍵の再作成
+
+```sh
+ssh-keygen -t rsa -b 4096 -f ~/Desktop/ssh_key -C '<project_name>@github-actions'
+```
+
+## 2. Secretsの設定
+
+Githubのリポジトリ > Settings > Secrets
+
+[事例](https://github.com/karappo/naname.school/settings/secrets)
+
+1.  `SSH_KEY`を作成し、1で作った`~/Desktop/ssh_key`をコピペ（最後の空行を誤って削除しないように注意）
+2.  `KNOWN_HOSTS`を作成し、下記をコピペ（SSH接続の際に接続先の信頼性を確認のため）
+    1. ローカルマシンでdeploy先のサーバーにssh
+    2. ローカルマシンの `~/.ssh/known_hosts` に追記されたdeploy先サーバーの部分をコピー　（例↓）
+      ```
+      [ssh-xxx.heteml.net]:XXXX,[XXX.XXX.XXX.XXX]:XXXX ssh-rsa AAAAB...........Q==
+      
+      ```
+      （最後の空行を忘れないように注意）
+
+## 3. deploy.yml の作成
+
+`<project>/.github/workflows/deploy.yml`を作成し、内容は下記などを参考に記述。
+
+- [Sageのプロジェクトの例](https://github.com/karappo/naname.school/blob/master/.github/workflows/deploy.yml)
+- [その他の例](https://github.com/search?utf8=%E2%9C%93&q=user%3Akarappo+path%3A%2F.github%2Fworkflows+filename%3Adeploy.yml&type=Code&ref=advsearch&l=&l=)
+- [オフィシャル・ドキュメント](https://help.github.com/ja/actions/automating-your-workflow-with-github-actions/about-github-actions)
+
+## 4. Droneの無効化
+
+今までDroneでDeployしていたものは、無効化してきれいにする。
+
+1. `<project>/.drone.yml`の削除
+2. droneの管理画面上から メニュー > Repositories 押下。プロジェクト名 からトグルを外して、プロジェクトを無効化
+  <img width="110" alt="スクリーンショット 2020-01-16 14 33 27" src="https://user-images.githubusercontent.com/270925/72496581-5c56bb00-386d-11ea-983b-315d6988e41f.png">
+
+## 5. Githubにpushして動作確認
+
+リポジトリ > Actions タブ
