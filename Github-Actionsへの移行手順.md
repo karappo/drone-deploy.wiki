@@ -1,9 +1,18 @@
-1. SSH鍵の再作成 `ssh-keygen -t rsa -b 4096 -f ~/Desktop/ssh_key -C 'project_name@drone.your.domain'`
-2. Secretsの設定
-  1. Githubのリポジトリ > Settings > Secrets
-  2.  SSH_KEYを作成し、`~/Desktop/ssh_key`をコピペ（最後の空行を誤って削除しないように注意）
-  3.  KNOWN_HOSTSを作成し、下記をコピペ（最後の空行を忘れないように注意）
-    - 1. ローカルマシンでdeploy先のサーバーにsshし
-    - 自分の `~/.ssh/known_hosts` の該当部分をコピー
-1. .github/workflows/deploy.yml を作成
-  - Sageのプロジェクトはこちらを参照
+1. SSH鍵の再作成 `ssh-keygen -t rsa -b 4096 -f ~/Desktop/ssh_key -C '<project_name>@github-actions'`
+2. Secretsの設定（Githubのリポジトリ > Settings > Secrets）
+    1.  `SSH_KEY`を作成し、1で作った`~/Desktop/ssh_key`をコピペ（最後の空行を誤って削除しないように注意）
+    2.  `KNOWN_HOSTS`を作成し、下記をコピペ
+        1. ローカルマシンでdeploy先のサーバーにssh
+        2. 自分の `~/.ssh/known_hosts` に追記されたdeploy先サーバーの部分をコピー　（例↓）
+          ```
+          [ssh-xxx.heteml.net]:XXXX,[XXX.XXX.XXX.XXX]:XXXX ssh-rsa AAAAB...........Q==
+          
+          ```
+          （最後の空行を忘れないように注意）
+3. `<project>/.github/workflows/deploy.yml` を作成
+    - [Sageのプロジェクトの例](https://github.com/karappo/naname.school/blob/master/.github/workflows/deploy.yml)
+    - [その他の例](https://github.com/search?utf8=%E2%9C%93&q=user%3Akarappo+path%3A%2F.github%2Fworkflows+filename%3Adeploy.yml&type=Code&ref=advsearch&l=&l=)
+4. Droneの無効化
+    1. `<project>/.drone.yml`の削除
+    2. droneの管理画面上から Repositories > プロジェクト名 からトグルを外して、プロジェクトを無効化
+      <img width="110" alt="スクリーンショット 2020-01-16 14 33 27" src="https://user-images.githubusercontent.com/270925/72496581-5c56bb00-386d-11ea-983b-315d6988e41f.png">
