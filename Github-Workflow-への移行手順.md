@@ -35,6 +35,8 @@ Githubのリポジトリ > Settings > Secrets
 1. `<project>/.drone.yml`の削除
 2. droneの管理画面上から メニュー > Repositories 押下。プロジェクト名 からトグルを外して、プロジェクトを無効化
   <img width="110" alt="スクリーンショット 2020-01-16 14 33 27" src="https://user-images.githubusercontent.com/270925/72496581-5c56bb00-386d-11ea-983b-315d6988e41f.png">
+3. deploy先サーバーに登録していたdroneの公開鍵を削除する
+  `.ssh/authorized_keys` から `<project_name>@drone.karappo.xxx` の行を探して行削除
 
 ## 5. Githubにpushして動作確認
 
