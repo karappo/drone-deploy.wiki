@@ -4,7 +4,7 @@
   ```
 2. Secretsの設定（Githubのリポジトリ > Settings > Secrets）
     1.  `SSH_KEY`を作成し、1で作った`~/Desktop/ssh_key`をコピペ（最後の空行を誤って削除しないように注意）
-    2.  `KNOWN_HOSTS`を作成し、下記をコピペ（SSH接続の際に接続先の信頼性を確認のため）
+    2.  `KNOWN_HOSTS`を作成し、下記をコピペ（SSH接続の際に接続先の信頼性を確認のため） [例](https://github.com/karappo/naname.school/settings/secrets)
         1. ローカルマシンでdeploy先のサーバーにssh
         2. ローカルマシンの `~/.ssh/known_hosts` に追記されたdeploy先サーバーの部分をコピー　（例↓）
           ```
