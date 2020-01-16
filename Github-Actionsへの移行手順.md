@@ -1,4 +1,7 @@
-1. SSH鍵の再作成 `ssh-keygen -t rsa -b 4096 -f ~/Desktop/ssh_key -C '<project_name>@github-actions'`
+1. SSH鍵の再作成
+  ```sh
+  ssh-keygen -t rsa -b 4096 -f ~/Desktop/ssh_key -C '<project_name>@github-actions'
+  ```
 2. Secretsの設定（Githubのリポジトリ > Settings > Secrets）
     1.  `SSH_KEY`を作成し、1で作った`~/Desktop/ssh_key`をコピペ（最後の空行を誤って削除しないように注意）
     2.  `KNOWN_HOSTS`を作成し、下記をコピペ
