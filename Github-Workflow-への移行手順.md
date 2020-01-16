@@ -4,7 +4,7 @@
 ssh-keygen -t rsa -b 4096 -f ~/Desktop/ssh_key -C '<project_name>@github-actions'
 ```
 
-## 2. Secretsの設定
+## 2. Secretsの登録
 
 Githubのリポジトリ > Settings > Secrets
 
