@@ -14,5 +14,5 @@
     - [その他の例](https://github.com/search?utf8=%E2%9C%93&q=user%3Akarappo+path%3A%2F.github%2Fworkflows+filename%3Adeploy.yml&type=Code&ref=advsearch&l=&l=)
 4. Droneの無効化
     1. `<project>/.drone.yml`の削除
-    2. droneの管理画面上から Repositories > プロジェクト名 からトグルを外して、プロジェクトを無効化
+    2. droneの管理画面上から メニュー > Repositories 押下。プロジェクト名 からトグルを外して、プロジェクトを無効化
       <img width="110" alt="スクリーンショット 2020-01-16 14 33 27" src="https://user-images.githubusercontent.com/270925/72496581-5c56bb00-386d-11ea-983b-315d6988e41f.png">
