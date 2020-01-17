@@ -3,7 +3,7 @@
 ```sh
 ssh-keygen -t rsa -b 4096 -f ~/Desktop/ssh_key -C '<project_name>@github-actions'
 ```
-上記実行により下記ファイルが作成される。
+上記実行により下記ファイルを作成。
 - `~/Desktop/ssh_key` （シークレット・キー）
 - `~/Desktop/ssh_key.pub` （パブリック・キー）
 
