@@ -9,7 +9,7 @@ ssh-keygen -t rsa -b 4096 -f ~/Desktop/ssh_key -C '<project_name>@github-actions
 
 ## 2. deploy先サーバーの設定
 
-deploy先サーバーへ接続し、 `/.ssh/authorized_keys` に、1で作った`~/Desktop/ssh_key.pub`をコピペ（ファイル末尾に空行があることを確認）
+deploy先サーバーへ接続し、 `~/.ssh/authorized_keys` に、1で作った`~/Desktop/ssh_key.pub`をコピペ（ファイル末尾に空行があることを確認）
 
 ## 3. Secretsの登録
 
@@ -44,7 +44,7 @@ Githubのリポジトリ > Settings > Secrets
 
 3. deploy先サーバーに登録していたdroneの公開鍵を削除
 
-`.ssh/authorized_keys` から `<project_name>@drone.karappo.xxx`の行を探して行削除
+`~/.ssh/authorized_keys` から `<project_name>@drone.karappo.xxx`の行を探して行削除
 
 ## 6. Githubにpushして動作確認
 
