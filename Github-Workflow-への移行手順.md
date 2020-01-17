@@ -3,8 +3,15 @@
 ```sh
 ssh-keygen -t rsa -b 4096 -f ~/Desktop/ssh_key -C '<project_name>@github-actions'
 ```
+これにより下記ファイルが作成される。
+- `~/Desktop/ssh_key` （シークレット・キー）
+- `~/Desktop/ssh_key.pub` （パブリック・キー）
 
-## 2. Secretsの登録
+## 2. deploy先サーバーの設定
+
+deploy先サーバーへ接続し、 `/.ssh/authorized_keys` に、1で作った`~/Desktop/ssh_key.pub`をコピペ（ファイル末尾に空行があることを確認）
+
+## 3. Secretsの登録
 
 Githubのリポジトリ > Settings > Secrets
 
@@ -12,7 +19,7 @@ Githubのリポジトリ > Settings > Secrets
 
 1.  `SSH_KEY`を作成し、1で作った`~/Desktop/ssh_key`をコピペ（最後の空行を誤って削除しないように注意）
 2.  `KNOWN_HOSTS`を作成し、下記をコピペ（SSH接続の際に接続先の信頼性を確認のため）
-    1. ローカルマシンでdeploy先のサーバーにssh
+    1. ローカルマシンでdeploy先サーバーにssh
     2. ローカルマシンの `~/.ssh/known_hosts` に追記されたdeploy先サーバーの部分をコピー　（例↓）
       ```
       [ssh-xxx.heteml.net]:XXXX,[XXX.XXX.XXX.XXX]:XXXX ssh-rsa AAAAB...........Q==
@@ -20,14 +27,14 @@ Githubのリポジトリ > Settings > Secrets
       ```
       （最後の空行を忘れないように注意）
 
-## 3. deploy.yml の作成
+## 4. deploy.yml の作成
 
 `<project>/.github/workflows/deploy.yml`を作成し、内容は下記などを参考に記述。
 
 - [移行済みの事例](https://github.com/search?q=user%3Akarappo+path%3A%2F.github%2Fworkflows+filename%3Adeploy&type=Code) Toolによってdeploy方法変わってくるので注意。
 - [オフィシャル・ドキュメント](https://help.github.com/ja/actions/automating-your-workflow-with-github-actions/about-github-actions)
 
-## 4. Droneの無効化
+## 5. Droneの無効化
 
 今までDroneでDeployしていたものは、無効化してきれいにする。
 
@@ -39,6 +46,6 @@ Githubのリポジトリ > Settings > Secrets
 
 `.ssh/authorized_keys` から `<project_name>@drone.karappo.xxx`の行を探して行削除
 
-## 5. Githubにpushして動作確認
+## 6. Githubにpushして動作確認
 
 リポジトリ > Actions タブ
