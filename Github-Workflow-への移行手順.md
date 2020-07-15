@@ -34,7 +34,13 @@ Githubのリポジトリ > Settings > Secrets
 - [移行済みの事例](https://github.com/search?q=user%3Akarappo+path%3A%2F.github%2Fworkflows+filename%3Adeploy&type=Code) Toolによってdeploy方法変わってくるので注意。
 - [オフィシャル・ドキュメント](https://help.github.com/ja/actions/automating-your-workflow-with-github-actions/about-github-actions)
 
-## 5. Droneの無効化
+## 5. Githubにpushして動作確認
+
+リポジトリ > Actions タブ
+
+OKだったら、次へ…
+
+## 6. Droneの無効化
 
 今までDroneでDeployしていたものは、無効化してきれいにする。
 
@@ -45,7 +51,3 @@ Githubのリポジトリ > Settings > Secrets
 3. deploy先サーバーに登録していたdroneの公開鍵を削除
 
 `~/.ssh/authorized_keys` から `<project_name>@drone.karappo.xxx`の行を探して行削除
-
-## 6. Githubにpushして動作確認
-
-リポジトリ > Actions タブ
